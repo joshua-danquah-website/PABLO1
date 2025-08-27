@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pablo Forex Academy</title>
+    <!-- Use the Inter font for a modern, clean look -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <!-- Include Tailwind CSS for all styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the body and scrollbar to match the dark theme */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #111827;
+            color: #E5E7EB;
+        }
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #4f46e5;
+            border-radius: 6px;
+            border: 3px solid #1f2937;
+        }
+        /* A simple animation for transitions */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- The main container for the entire application -->
+    <div id="app-container" class="flex min-h-screen">
+        <!-- The content of this div will be dynamically replaced -->
+    </div>
+
+    <!-- The JavaScript logic for the entire website -->
+    <script>
+        // Use a simple state object to manage the application's data
+        let state = {
+            isLoggedIn: true, // Set to true for a better user experience
+            activeTab: 'dashboard', // Default to the dashboard tab
+            isSidebarOpen: false,
+            userProgress: {
+                beginner: {
+                    'Introduction to Forex': true,
+                    'Understanding Pips & Lots': true,
+                    'Reading a Price Chart': false,
+                    'Types of Forex Analysis': false,
+                    'Placing Your First Trade': false,
+                    'Introduction to Trading Platforms': false
+                },
+                intermediate: { 'Advanced Charting': false, 'Risk Management': false, 'Market Psychology': false },
+                advanced: { 'Algorithmic Trading': false, 'Complex Strategies': false, 'The Forex Economy': false },
+            },
+            courses: {
+                Beginner: [
+                    { id: '1', title: 'Introduction to Forex' },
+                    { id: '2', title: 'Understanding Pips & Lots' },
+                    { id: '3', title: 'Reading a Price Chart' },
+                    { id: '4', title: 'Types of Forex Analysis' },
+                    { id: '5', title: 'Placing Your First Trade' },
+                    { id: '6', title: 'Introduction to Trading Platforms' },
+                ],
+                Intermediate: [
+                    { id: '7', title: 'Advanced Charting' },
+                    { id: '8', title: 'Risk Management' },
+                    { id: '9', title: 'Market Psychology' },
+                ],
+                Advanced: [
+                    { id: '10', title: 'Algorithmic Trading' },
+                    { id: '11', title: 'Complex Strategies' },
+                    { id: '12', title: 'The Forex Economy' },
+                ],
+            },
+            articles: [
+                {
+                    id: '1',
+                    title: 'Beginner\'s Guide to Candlestick Patterns',
+                    author: 'Jane Doe',
+                    date: '2025-08-20',
+                    summary: 'Learn the fundamentals of candlestick patterns, essential for technical analysis in forex trading.',
+                    content: 'Candlestick patterns are a form of technical analysis used by traders to predict the likely movement of prices. They are formed from the open, high, low, and close prices of a specific time period. Understanding these patterns is key to making informed decisions in the market. For example, a Bullish Engulfing pattern often signals a reversal in a downtrend, as it shows strong buying pressure overcoming previous selling pressure.',
+                },
+                {
+                    id: '2',
+                    title: 'How to Read an Economic Calendar',
+                    author: 'John Smith',
+                    date: '2025-08-15',
+                    summary: 'An economic calendar is a crucial tool for every forex trader. This guide breaks down how to use it to anticipate market-moving events.',
+                    content: 'The economic calendar provides a schedule of important economic events and data releases that have a high probability of impacting the forex market. By knowing when these events are, traders can either prepare their strategies or avoid trading during periods of high volatility. Pay close attention to high-impact events marked with three stars or red color coding.',
+                },
+                {
+                    id: '3',
+                    title: 'The Psychology of a Successful Trader',
+                    author: 'Emily White',
+                    date: '2025-08-10',
+                    summary: 'Trading is not just about charts and numbers; it\'s also about controlling your emotions. This article explores the mindset of successful traders, focusing on discipline, patience, and risk management.',
+                    content: 'Emotional control is perhaps the single most important factor in a trader\'s success. Fear and greed are the two primary emotions that can lead to poor decisions. Developing a clear trading plan and sticking to it, regardless of short-term market fluctuations, is the cornerstone of a disciplined approach. Remember, the market will always be there tomorrow.',
+                },
+                {
+                    id: '4',
+                    title: 'The Psychology of a Trader',
+                    author: 'Joshua Danquah Aseda',
+                    date: '2025-08-27',
+                    summary: 'An exploration of the mindset and psychological aspects essential for success in trading, including discipline and emotional control.',
+                    content: 'Trading requires more than just technical skill; it demands a strong psychological foundation. Successful traders manage their fear of losing and their greed for profit. They understand that every trade won\'t be a winner and they don\'t let losses spiral into emotional trading. By setting clear rules and sticking to them, they can maintain a consistent approach and avoid making impulsive decisions based on emotion.',
+                },
+                {
+                    id: '5',
+                    title: 'Building a Solid Trading Plan',
+                    author: 'Joshua Danquah Aseda',
+                    date: '2025-08-27',
+                    summary: 'A step-by-step guide to creating a comprehensive trading plan that covers your goals, strategy, and risk management rules.',
+                    content: 'A trading plan is your roadmap to success. It should outline your trading goals, the specific strategies you will use, your entry and exit criteria, and most importantly, your risk management rules. A solid plan prevents you from making rash decisions and keeps you accountable. Remember to review and refine your plan regularly to adapt to changing market conditions and your own evolving skills.',
+                },
+            ],
+            glossaryTerms: [
+                { term: 'Pip', definition: 'A "percentage in point" or "price interest point," representing a tiny measure of the change in a currency pair in the forex market.' },
+                { term: 'Leverage', definition: 'The use of borrowed funds to increase one\'s trading position beyond the amount of capital available.' },
+                { term: 'Margin', definition: 'The portion of an account balance that is required to keep a leveraged trade open.' },
+                { term: 'Spreads', definition: 'The difference between the bid (buy) and ask (sell) price of a currency pair.' },
+            ],
+            tradingTools: [
+                { name: 'MetaTrader 4', description: 'A widely-used electronic trading platform for financial markets.', url: 'https://www.metatrader4.com/' },
+                { name: 'TradingView', description: 'A charting platform and social network used by traders and investors to track and analyze financial markets.', url: 'https://www.tradingview.com/' },
+                { name: 'Forex Factory', description: 'A forum for traders to discuss strategies, share news, and access a comprehensive economic calendar.', url: 'https://www.forexfactory.com/' },
+            ],
+            selectedArticleId: null,
+            resourceTab: 'articles',
+            userName: "Joshua Danquah Aseda",
+            userEmail: "joshua@example.com"
+        };
+
+        // Function to render the entire application based on the current state
+        function renderApp() {
+            const appContainer = document.getElementById('app-container');
+            let content = '';
+
+            // Check if the user is logged in
+            if (state.isLoggedIn) {
+                // If logged in, render the main layout with sidebar and content
+                content = `
+                    <aside class="hidden md:flex flex-col w-64 p-4 border-r border-gray-700 bg-gray-800 transition-transform duration-300 ease-in-out">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <img src="https://placehold.co/40x40/111827/4f46e5?text=PFA" alt="Logo" class="rounded-full" />
+                            <h2 class="text-lg font-bold text-white">Pablo Academy</h2>
+                        </div>
+                        <nav class="flex-1 space-y-2" id="sidebar-nav">
+                            <!-- Navigation items will be added dynamically by JS -->
+                        </nav>
+                        <div class="mt-auto pt-4 border-t border-gray-700">
+                            <button id="logout-btn" class="flex items-center space-x-3 p-3 rounded-lg w-full transition-colors duration-200 text-red-400 hover:bg-red-900">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                                <span>Log Out</span>
+                            </button>
+                        </div>
+                    </aside>
+                    <main class="flex-1 flex flex-col overflow-y-auto">
+                        <!-- Top bar for mobile -->
+                        <header class="md:hidden flex items-center justify-between p-4 bg-gray-800 border-b border-gray-700 sticky top-0 z-10">
+                            <div class="flex items-center space-x-3">
+                                <img src="https://placehold.co/32x32/111827/4f46e5?text=PFA" alt="Logo" class="rounded-full" />
+                                <h1 class="text-lg font-bold text-white">Pablo Academy</h1>
+                            </div>
+                            <button id="mobile-menu-btn" class="text-gray-400 hover:text-white">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                            </button>
+                        </header>
+                        <!-- Mobile sidebar menu (hidden by default) -->
+                        <div id="mobile-sidebar" class="fixed inset-0 bg-gray-900 bg-opacity-75 z-20 hidden">
+                            <div class="fixed inset-y-0 left-0 w-64 bg-gray-800 p-4 transform transition-transform duration-300 ease-in-out">
+                                <div class="flex justify-end mb-4">
+                                    <button id="close-mobile-menu-btn" class="text-gray-400 hover:text-white">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                                    </button>
+                                </div>
+                                <nav class="flex-1 space-y-2" id="mobile-sidebar-nav">
+                                    <!-- Mobile navigation items will be added dynamically -->
+                                </nav>
+                                <div class="mt-auto pt-4 border-t border-gray-700">
+                                    <button id="mobile-logout-btn" class="flex items-center space-x-3 p-3 rounded-lg w-full transition-colors duration-200 text-red-400 hover:bg-red-900">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                                        <span>Log Out</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Content based on the active tab -->
+                        <div class="flex-1 fade-in p-4 sm:p-6 lg:p-8" id="main-content">
+                            <!-- Dynamic content will be rendered here -->
+                        </div>
+                    </main>
+                `;
+            } else {
+                // If not logged in, render the login/registration screen
+                content = `
+                    <div class="flex flex-col items-center justify-center min-h-screen p-4 bg-gray-900 text-white w-full">
+                        <div class="bg-gray-800 p-8 md:p-12 rounded-2xl shadow-2xl max-w-lg w-full">
+                            <div class="flex flex-col items-center mb-8">
+                                <img src="https://placehold.co/128x128/111827/4f46e5?text=PFA" alt="Pablo Forex Academy Logo" class="h-32 mb-4 rounded-full" />
+                                <p class="text-gray-400 text-center text-sm sm:text-base">Your path to financial literacy starts here.</p>
+                            </div>
+                            <div id="auth-form-container">
+                                <!-- Auth form will be rendered here -->
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            appContainer.innerHTML = content;
+            setupEventListeners();
+        }
+
+        // Function to render the authentication form (login or create account)
+        function renderAuthForm() {
+            const authFormContainer = document.getElementById('auth-form-container');
+            if (!authFormContainer) return;
+
+            let formContent = '';
+            if (state.isLoginView) {
+                formContent = `
+                    <div class="space-y-6">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-gray-100 text-center">Log In</h2>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-300">Email Address</label>
+                            <input type="email" id="email" class="mt-1 block w-full rounded-md border-gray-600 bg-gray-700 text-white py-3 px-4 focus:border-indigo-500 focus:ring-indigo-500" placeholder="joshua@example.com" />
+                        </div>
+                        <div>
+                            <label for="password" class="block text-sm font-medium text-gray-300">Password</label>
+                            <input type="password" id="password" class="mt-1 block w-full rounded-md border-gray-600 bg-gray-700 text-white py-3 px-4 focus:border-indigo-500 focus:ring-indigo-500" placeholder="••••••••" />
+                        </div>
+                        <button type="button" id="login-submit-btn" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-200 shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 focus:ring-offset-gray-800">
+                            Log In
+                        </button>
+                        <p class="mt-6 text-center text-gray-400 text-sm">
+                            Don't have an account?
+                            <a href="#" id="create-account-link" class="text-indigo-400 hover:text-indigo-300 font-semibold">
+                                Create one!
+                            </a>
+                        </p>
+                    </div>
+                `;
+            } else {
+                formContent = `
+                    <div class="space-y-6">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-gray-100 text-center">Create an Account</h2>
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-300">Full Name</label>
+                            <input type="text" id="name" class="mt-1 block w-full rounded-md border-gray-600 bg-gray-700 text-white py-3 px-4 focus:border-indigo-500 focus:ring-indigo-500" placeholder="Joshua Danquah Aseda" />
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-300">Email Address</label>
+                            <input type="email" id="email" class="mt-1 block w-full rounded-md border-gray-600 bg-gray-700 text-white py-3 px-4 focus:border-indigo-500 focus:ring-indigo-500" placeholder="joshua@example.com" />
+                        </div>
+                        <div>
+                            <label for="password" class="block text-sm font-medium text-gray-300">Password</label>
+                            <input type="password" id="password" class="mt-1 block w-full rounded-md border-gray-600 bg-gray-700 text-white py-3 px-4 focus:border-indigo-500 focus:ring-indigo-500" placeholder="••••••••" />
+                        </div>
+                        <button type="button" id="create-account-submit-btn" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-200 shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 focus:ring-offset-gray-800">
+                            Create Account
+                        </button>
+                        <p class="mt-6 text-center text-gray-400 text-sm">
+                            Already have an account?
+                            <a href="#" id="login-link" class="text-indigo-400 hover:text-indigo-300 font-semibold">
+                                Log in
+                            </a>
+                        </p>
+                    </div>
+                `;
+            }
+
+            authFormContainer.innerHTML = formContent;
+            addAuthFormEventListeners();
+        }
+
+        // Renders the main content area based on the active tab
+        function renderMainContent() {
+            const mainContentEl = document.getElementById('main-content');
+            if (!mainContentEl) return;
+            let content = '';
+
+            // Render content based on the current activeTab state
+            switch (state.activeTab) {
+                case 'dashboard':
+                    content = renderDashboardContent();
+                    break;
+                case 'courses':
+                    content = renderCoursesContent();
+                    break;
+                case 'resources':
+                    content = renderResourcesContent();
+                    break;
+                case 'profile':
+                    content = renderProfileContent();
+                    break;
+                default:
+                    content = '<h1>Page Not Found</h1>';
+                    break;
+            }
+            mainContentEl.innerHTML = content;
+            addMainContentEventListeners();
+        }
+
+        // Renders the dashboard content
+        function renderDashboardContent() {
+            const totalLessons = Object.values(state.courses).flat().length;
+            const completedLessons = Object.values(state.userProgress).flatMap(level => Object.values(level)).filter(Boolean).length;
+            const progressPercentage = (completedLessons / totalLessons) * 100 || 0;
+
+            let coursesHtml = '';
+            for (const level in state.courses) {
+                const lessonsHtml = state.courses[level].map(lesson => {
+                    const isCompleted = state.userProgress[level.toLowerCase()][lesson.title];
+                    const bgClass = isCompleted ? 'bg-indigo-500' : 'bg-gray-600';
+                    const iconColor = isCompleted ? 'text-green-400' : 'text-gray-400';
+                    return `
+                        <li class="bg-gray-900 p-4 rounded-lg flex flex-col sm:flex-row items-start sm:items-center justify-between hover:bg-gray-700 transition-colors duration-200 cursor-pointer space-y-2 sm:space-y-0">
+                            <div class="flex items-center gap-4">
+                                <div class="w-8 h-8 flex-shrink-0 flex items-center justify-center rounded-full ${bgClass}">
+                                    <span class="text-sm text-white font-bold">${lesson.id}</span>
+                                </div>
+                                <span class="text-gray-200 text-base sm:text-lg font-medium">${lesson.title}</span>
+                            </div>
+                            <button class="toggle-lesson-btn p-2 rounded-full hover:bg-gray-500 transition-colors duration-200 flex-shrink-0" data-level="${level}" data-title="${lesson.title}">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-award w-5 h-5 ${iconColor}"><circle cx="12" cy="8" r="6"/><path d="M15.45 15.45 19 14 15.45 19L14 15.45 19 14z"/></svg>
+                            </button>
+                        </li>
+                    `;
+                }).join('');
+
+                coursesHtml += `
+                    <div class="bg-gray-800 p-4 sm:p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl sm:text-2xl font-bold text-gray-100 flex items-center gap-2">
+                                <img src="https://placehold.co/24x24/1F2937/4f46e5?text=📈" alt="Growth Chart Icon" class="w-6 h-6 rounded-full" />
+                                ${level} Courses
+                            </h3>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right w-5 h-5 sm:w-6 sm:h-6 text-gray-400"><path d="m9 18 6-6-6-6"/></svg>
+                        </div>
+                        <ul class="space-y-4">${lessonsHtml}</ul>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="p-4 sm:p-6 lg:p-8">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 space-y-2 sm:space-y-0">
+                        <h1 class="text-2xl sm:text-3xl font-bold text-gray-100 mb-2 sm:mb-0">Welcome back, ${state.userName.split(' ')[0]}! 👋</h1>
+                        <div class="bg-gray-800 text-sm font-semibold text-indigo-400 py-2 px-4 rounded-full shadow-lg">
+                            <span class="flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bar-chart-2 w-4 h-4"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+                                Active Trader
+                            </span>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800 p-4 sm:p-6 rounded-xl shadow-lg mb-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-lg sm:text-xl font-semibold text-gray-100">Your Learning Progress</h2>
+                            <span class="text-xs sm:text-sm font-medium text-indigo-400">${completedLessons} / ${totalLessons} Lessons Completed</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2.5">
+                            <div class="bg-indigo-500 h-2.5 rounded-full transition-all duration-500 ease-out" style="width: ${progressPercentage}%"></div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">${coursesHtml}</div>
+                </div>
+            `;
+        }
+
+        // Renders the courses content
+        function renderCoursesContent() {
+            // Check for and set a default active level if none is set
+            if (!state.activeLevel) {
+                state.activeLevel = 'Beginner';
+            }
+        
+            // Generate the HTML for the level tabs (Beginner, Intermediate, Advanced)
+            const levelsHtml = Object.keys(state.courses).map(level => `
+                <button class="level-tab pb-2 px-2 text-sm sm:text-base font-semibold transition-colors duration-200 ${state.activeLevel === level ? 'text-indigo-400 border-b-2 border-indigo-400' : 'text-gray-400 hover:text-white'}" data-level="${level}">
+                    ${level}
+                </button>
+            `).join('');
+        
+            // Generate the HTML for the lessons in the currently active level
+            const lessonsHtml = state.courses[state.activeLevel].map(lesson => {
+                // Check if the current lesson is marked as completed in the userProgress state
+                const isCompleted = state.userProgress[state.activeLevel.toLowerCase()][lesson.title];
+                
+                // Define the CSS classes based on whether the lesson is completed or not
+                const cardClass = isCompleted ? 'border-green-500' : 'border-gray-700';
+                const iconContainerClass = isCompleted ? 'bg-green-500' : 'bg-gray-600';
+                const iconHtml = isCompleted
+                    ? `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check w-5 h-5 text-white"><polyline points="20 6 9 17 4 12"/></svg>`
+                    : `<span class="text-sm text-white font-bold">${lesson.id}</span>`;
+                
+                const toggleBtnText = isCompleted ? 'Mark as Incomplete' : 'Mark as Complete';
+                const toggleBtnClass = isCompleted ? 'bg-red-600 hover:bg-red-500' : 'bg-indigo-600 hover:bg-indigo-500';
+
+                return `
+                    <div class="bg-gray-800 p-4 rounded-xl shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between border-l-4 ${cardClass} transition-all duration-300">
+                        <div class="flex items-center gap-4 mb-4 sm:mb-0">
+                            <!-- Icon/ID for the lesson -->
+                            <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full ${iconContainerClass}">
+                                ${iconHtml}
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-gray-200 text-base sm:text-lg font-medium">${lesson.title}</span>
+                                <span class="text-xs ${isCompleted ? 'text-green-400' : 'text-gray-400'}">
+                                    ${isCompleted ? 'Completed' : 'Incomplete'}
+                                </span>
+                            </div>
+                        </div>
+                        <!-- Button to toggle the lesson completion status -->
+                        <button class="toggle-lesson-btn text-white font-bold py-2 px-4 rounded-full transition-colors duration-200 flex-shrink-0 w-full sm:w-auto text-center ${toggleBtnClass}" data-level="${state.activeLevel}" data-title="${lesson.title}">
+                            ${toggleBtnText}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        
+            return `
+                <div class="p-4 sm:p-6 lg:p-8">
+                    <h1 class="text-2xl sm:text-3xl font-bold text-gray-100 mb-6">Courses</h1>
+                    <!-- Navigation tabs for different course levels -->
+                    <div class="flex space-x-2 sm:space-x-4 mb-6 border-b border-gray-700">
+                        ${levelsHtml}
+                    </div>
+                    <!-- List of lessons for the active level -->
+                    <div class="space-y-6">
+                        ${lessonsHtml}
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Renders the resources content (main view or full article view)
+        function renderResourcesContent() {
+            // Check if a specific article is selected
+            if (state.selectedArticleId) {
+                // If so, find the article and render its full content
+                const article = state.articles.find(a => a.id === state.selectedArticleId);
+                if (!article) return 'Article not found.';
+
+                return `
+                    <div class="p-4 sm:p-6 lg:p-8">
+                        <button id="back-to-articles-btn" class="flex items-center gap-2 text-indigo-400 hover:text-indigo-300 mb-6 font-semibold">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left w-5 h-5"><path d="m15 18-6-6 6-6"/></svg>
+                            Back to Articles
+                        </button>
+                        <div class="bg-gray-800 p-6 rounded-xl shadow-lg">
+                            <h1 class="text-2xl sm:text-3xl font-bold text-gray-100 mb-2">${article.title}</h1>
+                            <p class="text-sm text-gray-400 mb-4">By ${article.author} | ${article.date}</p>
+                            <p class="text-gray-300 leading-relaxed mb-6">${article.content}</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // If no article is selected, render the main resources hub
+            let resourceContentHtml = '';
+
+            // Render content based on the active resource tab (glossary, tools, or articles)
+            if (state.resourceTab === 'glossary') {
+                const glossaryHtml = state.glossaryTerms.map(item => `
+                    <div class="bg-gray-800 p-4 rounded-xl shadow-lg">
+                        <h3 class="text-xl font-bold text-indigo-400 mb-2">${item.term}</h3>
+                        <p class="text-gray-300">${item.definition}</p>
+                    </div>
+                `).join('');
+                resourceContentHtml = `<div class="space-y-6">${glossaryHtml}</div>`;
+            } else if (state.resourceTab === 'tools') {
+                const toolsHtml = state.tradingTools.map(item => `
+                    <div class="bg-gray-800 p-4 rounded-xl shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between space-y-4 sm:space-y-0">
+                        <div class="flex-1 mb-4 sm:mb-0">
+                            <div class="flex items-center gap-2 mb-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-briefcase w-5 h-5 text-indigo-400"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><path d="M12 12h.01"/></svg>
+                                <h3 class="text-xl font-bold text-gray-100">${item.name}</h3>
+                            </div>
+                            <p class="text-gray-300">${item.description}</p>
+                        </div>
+                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 px-4 rounded-full transition-colors duration-200 flex-shrink-0 w-full sm:w-auto text-center flex items-center justify-center gap-2">
+                            Visit Tool
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link w-4 h-4"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                        </a>
+                    </div>
+                `).join('');
+                resourceContentHtml = `<div class="space-y-6">${toolsHtml}</div>`;
+            } else if (state.resourceTab === 'articles') {
+                const articlesHtml = state.articles.map(item => `
+                    <div class="bg-gray-800 p-4 rounded-xl shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between space-y-4 sm:space-y-0">
+                        <div class="flex-1 mb-4 sm:mb-0">
+                            <div class="flex items-center gap-2 mb-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text w-5 h-5 text-indigo-400"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+                                <h3 class="text-xl font-bold text-gray-100">${item.title}</h3>
+                            </div>
+                            <p class="text-sm text-gray-400">By ${item.author} | ${item.date}</p>
+                            <p class="text-sm text-gray-300 mt-2">${item.summary}</p>
+                        </div>
+                        <button class="read-more-btn bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 px-4 rounded-full transition-colors duration-200 flex-shrink-0 w-full sm:w-auto" data-id="${item.id}">
+                            Read More
+                        </button>
+                    </div>
+                `).join('');
+                resourceContentHtml = `<div class="space-y-6">${articlesHtml}</div>`;
+            }
+
+            return `
+                <div class="p-4 sm:p-6 lg:p-8">
+                    <h1 class="text-2xl sm:text-3xl font-bold text-gray-100 mb-6">Rich Resource Center</h1>
+                    <div class="flex space-x-2 sm:space-x-4 mb-6 border-b border-gray-700">
+                        <button class="resource-tab-btn pb-2 px-2 text-sm sm:text-base font-semibold transition-colors duration-200 ${state.resourceTab === 'glossary' ? 'text-indigo-400 border-b-2 border-indigo-400' : 'text-gray-400 hover:text-white'}" data-tab="glossary">Glossary</button>
+                        <button class="resource-tab-btn pb-2 px-2 text-sm sm:text-base font-semibold transition-colors duration-200 ${state.resourceTab === 'tools' ? 'text-indigo-400 border-b-2 border-indigo-400' : 'text-gray-400 hover:text-white'}" data-tab="tools">Trading Tools</button>
+                        <button class="resource-tab-btn pb-2 px-2 text-sm sm:text-base font-semibold transition-colors duration-200 ${state.resourceTab === 'articles' ? 'text-indigo-400 border-b-2 border-indigo-400' : 'text-gray-400 hover:text-white'}" data-tab="articles">Articles</button>
+                    </div>
+                    <div>${resourceContentHtml}</div>
+                </div>
+            `;
+        }
+        
+        // Renders the profile content
+        function renderProfileContent() {
+            // First, calculate the total number of completed lessons by counting all true values in the userProgress object
+            const completedLessons = Object.values(state.userProgress)
+                .flatMap(level => Object.values(level))
+                .filter(isCompleted => isCompleted)
+                .length;
+
+            // Determine the user's trading level based on the number of completed lessons
+            let tradingLevel = 'Beginner';
+            if (completedLessons >= 3) {
+                tradingLevel = 'Intermediate';
+            }
+            if (completedLessons >= 6) {
+                tradingLevel = 'Advanced';
+            }
+
+            // Get the first letter of the user's first name for the avatar
+            const firstInitial = state.userName.charAt(0).toUpperCase();
+
+            return `
+                <div class="p-4 sm:p-6 lg:p-8">
+                    <h1 class="text-2xl sm:text-3xl font-bold text-gray-100 mb-6">User Profile</h1>
+                    
+                    <!-- User Info Card -->
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg mb-8">
+                        <div class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-4 mb-4">
+                            <!-- A simple, dynamic avatar using the user's initial -->
+                            <div class="w-16 h-16 bg-indigo-600 rounded-full flex items-center justify-center text-3xl font-bold text-white uppercase flex-shrink-0">
+                                ${firstInitial}
+                            </div>
+                            <div class="text-center sm:text-left">
+                                <h2 class="text-xl sm:text-2xl font-bold text-gray-100">${state.userName}</h2>
+                                <p class="text-sm text-indigo-400 font-medium">${tradingLevel} Trader</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3 text-gray-300 text-sm">
+                            <div class="flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail w-4 h-4 text-gray-400"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                                <span>${state.userEmail}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone w-4 h-4 text-gray-400"><path d="M22 16.92v3a2 2 0 0 1-2.18 2.02 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                <span>+233 55 555 5555</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Learning Progress Summary Card -->
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg mb-8">
+                        <h2 class="text-xl font-semibold text-gray-100 mb-4">Learning Progress</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-gray-900 p-4 rounded-lg flex flex-col items-center justify-center text-center">
+                                <span class="text-gray-400 font-medium mb-1">Completed Lessons</span>
+                                <span class="text-white font-bold text-xl">${completedLessons}</span>
+                            </div>
+                            <div class="bg-gray-900 p-4 rounded-lg flex flex-col items-center justify-center text-center">
+                                <span class="text-gray-400 font-medium mb-1">Total Courses</span>
+                                <span class="text-white font-bold text-xl">${Object.keys(state.courses).length}</span>
+                            </div>
+                            <div class="bg-gray-900 p-4 rounded-lg flex flex-col items-center justify-center text-center">
+                                <span class="text-gray-400 font-medium mb-1">Current Level</span>
+                                <span class="text-white font-bold text-xl">${tradingLevel}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- EVENT LISTENERS ---
+
+        // Sets up all initial event listeners after the app is rendered
+        function setupEventListeners() {
+            if (state.isLoggedIn) {
+                // Desktop and mobile navigation
+                document.querySelectorAll('.nav-item').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const tab = e.currentTarget.dataset.tab;
+                        state.activeTab = tab;
+                        renderMainContent();
+                        renderNavItems();
+                    });
+                });
+                document.getElementById('logout-btn').addEventListener('click', () => {
+                    state.isLoggedIn = false;
+                    renderApp();
+                });
+                const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+                if(mobileMenuBtn) {
+                    mobileMenuBtn.addEventListener('click', () => {
+                        document.getElementById('mobile-sidebar').classList.remove('hidden');
+                    });
+                }
+                const closeMobileBtn = document.getElementById('close-mobile-menu-btn');
+                if(closeMobileBtn) {
+                    closeMobileBtn.addEventListener('click', () => {
+                        document.getElementById('mobile-sidebar').classList.add('hidden');
+                    });
+                }
+                const mobileLogoutBtn = document.getElementById('mobile-logout-btn');
+                if(mobileLogoutBtn) {
+                    mobileLogoutBtn.addEventListener('click', () => {
+                        state.isLoggedIn = false;
+                        renderApp();
+                    });
+                }
+                renderNavItems();
+                renderMainContent();
+            } else {
+                renderAuthForm();
+            }
+        }
+
+        // Sets up event listeners for the authentication form
+        function addAuthFormEventListeners() {
+            const loginBtn = document.getElementById('login-submit-btn');
+            if (loginBtn) {
+                loginBtn.addEventListener('click', () => {
+                    state.isLoggedIn = true;
+                    renderApp();
+                });
+            }
+            const createAccountBtn = document.getElementById('create-account-submit-btn');
+            if (createAccountBtn) {
+                createAccountBtn.addEventListener('click', () => {
+                    state.isLoggedIn = true;
+                    renderApp();
+                });
+            }
+            const createLink = document.getElementById('create-account-link');
+            if (createLink) {
+                createLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    state.isLoginView = false;
+                    renderAuthForm();
+                });
+            }
+            const loginLink = document.getElementById('login-link');
+            if (loginLink) {
+                loginLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    state.isLoginView = true;
+                    renderAuthForm();
+                });
+            }
+        }
+
+        // Sets up event listeners for the main content area after it is rendered
+        function addMainContentEventListeners() {
+            // Dashboard and Courses lesson toggle buttons
+            document.querySelectorAll('.toggle-lesson-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const level = e.currentTarget.dataset.level.toLowerCase();
+                    const title = e.currentTarget.dataset.title;
+                    state.userProgress[level][title] = !state.userProgress[level][title];
+                    renderMainContent();
+                });
+            });
+
+            // Courses tab switching
+            document.querySelectorAll('.level-tab').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    state.activeLevel = e.currentTarget.dataset.level;
+                    renderMainContent();
+                });
+            });
+
+            // Resources tab switching
+            document.querySelectorAll('.resource-tab-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    state.resourceTab = e.currentTarget.dataset.tab;
+                    state.selectedArticleId = null; // Reset article view
+                    renderMainContent();
+                });
+            });
+
+            // Read More button for articles
+            document.querySelectorAll('.read-more-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    state.selectedArticleId = e.currentTarget.dataset.id;
+                    renderMainContent();
+                });
+            });
+
+            // Back to Articles button
+            const backBtn = document.getElementById('back-to-articles-btn');
+            if (backBtn) {
+                backBtn.addEventListener('click', () => {
+                    state.selectedArticleId = null;
+                    renderMainContent();
+                });
+            }
+        }
+
+        // Renders the navigation items for both desktop and mobile sidebars
+        function renderNavItems() {
+            const navItems = [
+                { name: 'Dashboard', tab: 'dashboard', icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bar-chart-2 w-5 h-5"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>` },
+                { name: 'Courses', tab: 'courses', icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open w-5 h-5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>` },
+                { name: 'Resources', tab: 'resources', icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lightbulb w-5 h-5"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1.3.5 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/><path d="M10 18a2 2 0 1 4 0"/></svg>` },
+                { name: 'Profile', tab: 'profile', icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user w-5 h-5"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>` },
+            ];
+            
+            const navHtml = navItems.map(item => `
+                <button class="nav-item flex items-center space-x-3 p-3 rounded-lg w-full transition-colors duration-200 ${state.activeTab === item.tab ? 'bg-indigo-600 text-white' : 'hover:bg-gray-700 text-gray-300'}" data-tab="${item.tab}">
+                    ${item.icon}
+                    <span>${item.name}</span>
+                </button>
+            `).join('');
+
+            const desktopNav = document.getElementById('sidebar-nav');
+            if(desktopNav) desktopNav.innerHTML = navHtml;
+
+            const mobileNav = document.getElementById('mobile-sidebar-nav');
+            if(mobileNav) mobileNav.innerHTML = navHtml;
+        }
+        
+        // Initial render of the app
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set initial state for authentication view
+            state.isLoginView = true;
+            renderApp();
+        });
+
+    </script>
+</body>
+</html>
